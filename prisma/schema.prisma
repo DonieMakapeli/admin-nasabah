@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  id_user    String   @id @default(uuid())
+  nama_admin String
+  username   String   @unique
+  password   String
+  role       String   @default("Admin")
+  created_at DateTime @default(now())
+}
+
+model nasabah {
+  id_nasabah    String   @id @default(uuid())
+  kode_nasabah  String   @unique // NSB001, NSB002
+  nik           String   @unique
+  nama_lengkap  String
+  alamat        String   @db.Text
+  nomor_telepon String
+  tanggal_input DateTime @default(now())
+  status_data   String   @default("Pending") // Valid, Revisi, Pending
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  validasi_data        validasi_data[]
+  maintenance_data     maintenance_data[]
+  perubahan_data       perubahan_data[]
+  dokumen_administrasi dokumen_administrasi[]
+}
+
+model validasi_data {
+  id_validasi      String   @id @default(uuid())
+  id_nasabah       String
+  status_validasi  String   // Valid, Revisi, Belum Dicek
+  catatan_validasi String?  @db.Text
+  tanggal_validasi DateTime @default(now())
+  validator        String   // Nama admin yang melalukan validasi
+
+  nasabah nasabah @relation(fields: [id_nasabah], references: [id_nasabah], onDelete: Cascade)
+}
+
+model maintenance_data {
+  id_maintenance      String   @id @default(uuid())
+  id_nasabah          String
+  jenis_perbaikan     String
+  deskripsi_perbaikan String?  @db.Text
+  tanggal_maintenance DateTime @default(now())
+  petugas             String   // Nama admin
+
+  nasabah nasabah @relation(fields: [id_nasabah], references: [id_nasabah], onDelete: Cascade)
+}
+
+model perubahan_data {
+  id_perubahan      String   @id @default(uuid())
+  id_nasabah        String
+  data_lama         String   @db.Text // JSON string
+  data_baru         String   @db.Text // JSON string
+  alasan_perubahan  String?  @db.Text
+  tanggal_perubahan DateTime @default(now())
+  petugas           String   // Nama admin
+
+  nasabah nasabah @relation(fields: [id_nasabah], references: [id_nasabah], onDelete: Cascade)
+}
+
+model dokumen_administrasi {
+  id_dokumen     String   @id @default(uuid())
+  id_nasabah     String
+  jenis_dokumen  String
+  status_dokumen String   // Lengkap, Belum Lengkap
+  keterangan     String?  @db.Text
+  tanggal_input  DateTime @default(now())
+  upload_file    String?  // File path/URL (status kelengkapan fisik diutamakan)
+
+  nasabah nasabah @relation(fields: [id_nasabah], references: [id_nasabah], onDelete: Cascade)
+}
+
+model log_aktivitas {
+  id_log         String   @id @default(uuid())
+  nama_aktivitas String
+  deskripsi      String   @db.Text
+  tanggal        DateTime @default(now())
+  admin          String   // Nama admin pelaku
+}

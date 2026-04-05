@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+  }
+}
+
+/* Formal Banking Administration Theme */
+.glass-panel {
+  @apply bg-white/80 backdrop-blur-md border border-gray-200 shadow-sm rounded-xl;
+}
+
+.table-header {
+  @apply bg-slate-100 text-slate-600 font-medium tracking-wide text-left text-sm uppercase px-4 py-3;
+}
+
+.table-cell {
+  @apply px-4 py-3 text-sm border-b border-gray-100;
+}
+
+.btn-primary {
+  @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition-all shadow-sm;
+}
+
+.btn-secondary {
+  @apply bg-white hover:bg-slate-50 text-slate-700 border border-gray-200 font-medium py-2 px-4 rounded-lg transition-all shadow-sm;
+}
+
+.input-field {
+  @apply w-full px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-sm;
+}
+
+.status-badge {
+  @apply px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.status-valid {
+  @apply bg-green-100 text-green-700;
+}
+
+.status-pending {
+  @apply bg-amber-100 text-amber-700;
+}
+
+.status-revisi {
+  @apply bg-red-100 text-red-700;
+}
